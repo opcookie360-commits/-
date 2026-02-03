@@ -1,159 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>For You</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-
+<meta charset="UTF-8">
+<title>For Harls</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400&display=swap');
 
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
-  margin: 0;
-  height: 100vh;
+  margin:0; height:100vh;
   background: radial-gradient(circle at top, #160018, #000);
-  color: white;
-  font-family: 'Inter', sans-serif;
-  overflow: hidden;
+  color:white; font-family:'Inter',sans-serif;
+  overflow:hidden;
 }
 
 /* STARS */
-.stars {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-}
-
+.stars { position:fixed; inset:0; z-index:0; }
 .star {
-  position: absolute;
-  background: white;
-  border-radius: 50%;
-  opacity: 0.6;
-  animation: drift linear infinite;
+  position:absolute; background:white; border-radius:50%;
+  opacity:0.6; animation: drift linear infinite;
 }
+@keyframes drift { from{transform:translateY(0);} to{transform:translateY(120vh);} }
 
-@keyframes drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(120vh); }
-}
-
-/* LOADING */
+/* LOADING SCREEN */
 .loading {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
-  z-index: 5;
-  background: black;
-  animation: fadeOut 2.5s ease forwards;
-  animation-delay: 2.5s;
+  position:fixed; inset:0; display:flex;
+  align-items:center; justify-content:center;
+  font-family:'Playfair Display', serif;
+  font-size:1.6rem; z-index:5; background:black;
+  animation: fadeOut 2.5s ease forwards; animation-delay:2.5s;
 }
+@keyframes fadeOut { to{opacity:0; pointer-events:none;} }
 
-@keyframes fadeOut {
-  to { opacity: 0; pointer-events: none; }
-}
-
-/* MAIN */
+/* MAIN CONTENT */
 .container {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  text-align: center;
+  position:relative; z-index:2; height:100%;
+  display:flex; align-items:center; justify-content:center; padding:30px;
+  text-align:center;
 }
 
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.2rem, 7vw, 3rem);
-  opacity: 0;
-}
-
-p {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  opacity: 0;
-  white-space: pre-line;
-}
+h1 { font-family:'Playfair Display', serif; font-size:clamp(2.2rem,7vw,3rem); opacity:0; }
+p { font-size:1.1rem; line-height:1.8; opacity:0; white-space:pre-line; }
 
 .heart {
-  width: 95px;
-  height: 95px;
-  background: #b3004b;
-  position: relative;
-  margin: 40px auto;
-  transform: rotate(-45deg);
-  animation: pulse 1.6s infinite;
-  opacity: 0;
+  width:95px; height:95px; background:#b3004b;
+  position:relative; margin:40px auto; transform:rotate(-45deg);
+  animation:pulse 1.6s infinite; opacity:0;
   filter: drop-shadow(0 0 22px rgba(255,0,100,0.35));
 }
-
-.heart::before,
-.heart::after {
-  content: "";
-  width: 95px;
-  height: 95px;
-  background: #b3004b;
-  border-radius: 50%;
-  position: absolute;
+.heart::before, .heart::after {
+  content:""; width:95px; height:95px; background:#b3004b;
+  border-radius:50%; position:absolute;
 }
+.heart::before { top:-47px; left:0; }
+.heart::after { left:47px; top:0; }
+@keyframes pulse { 0%{transform:rotate(-45deg) scale(1);} 50%{transform:rotate(-45deg) scale(1.12);} 100%{transform:rotate(-45deg) scale(1);} }
 
-.heart::before { top: -47px; left: 0; }
-.heart::after { left: 47px; top: 0; }
-
-@keyframes pulse {
-  0% { transform: rotate(-45deg) scale(1); }
-  50% { transform: rotate(-45deg) scale(1.12); }
-  100% { transform: rotate(-45deg) scale(1); }
-}
-
-.reveal {
-  font-family: 'Playfair Display', serif;
-  font-size: 2rem;
-  color: #ff8fc7;
-  opacity: 0;
-}
+.reveal { font-family:'Playfair Display', serif; font-size:2rem; color:#ff8fc7; opacity:0; margin-top:20px; }
 
 .buttons {
-  margin-top: 30px;
-  display: none;
+  margin-top:30px; display:none;
+  display:flex; justify-content:center; gap:20px;
 }
-
 button {
-  background: none;
-  border: 1px solid #ff8fc7;
-  color: white;
-  padding: 12px 24px;
-  margin: 10px;
-  border-radius: 30px;
-  font-size: 1rem;
+  background:none; border:1px solid #ff8fc7; color:white;
+  padding:12px 26px; border-radius:30px; font-size:1rem;
+  transition: opacity 2s ease, transform 2s ease;
 }
+button#no { pointer-events:none; } /* initially unclickable */
 
-.secret {
-  margin-top: 30px;
-  font-size: 1.1rem;
-  opacity: 0;
-  color: #ffd1e8;
-}
-
+/* TAP PROMPT */
 .tap {
-  position: fixed;
-  bottom: 20px;
-  width: 100%;
-  text-align: center;
-  font-size: 0.8rem;
-  opacity: 0.6;
-  z-index: 3;
+  position:fixed; bottom:20px; width:100%; text-align:center;
+  font-size:0.8rem; opacity:0.6; z-index:3;
 }
 </style>
 </head>
@@ -162,7 +83,7 @@ button {
 
 <div class="stars" id="stars"></div>
 
-<div class="loading">Initializing something special…</div>
+<div class="loading">Setting the mood…</div>
 
 <audio id="music" loop>
   <source src="https://cdn.pixabay.com/audio/2022/10/09/audio_4d2f56a4c1.mp3" type="audio/mpeg">
@@ -181,11 +102,6 @@ button {
       <button id="yes">Yes</button>
       <button id="no">No</button>
     </div>
-
-    <div class="secret" id="secret">
-      I already knew your answer.  
-      I just wanted you to see how much you matter to me 🖤
-    </div>
   </div>
 </div>
 
@@ -194,81 +110,74 @@ button {
 <script>
 /* STARS */
 const stars = document.getElementById("stars");
-for (let i = 0; i < 90; i++) {
-  const s = document.createElement("div");
-  s.className = "star";
-  const size = Math.random() * 2 + 1;
-  s.style.width = size + "px";
-  s.style.height = size + "px";
-  s.style.left = Math.random() * 100 + "vw";
-  s.style.top = Math.random() * 100 + "vh";
-  s.style.animationDuration = (Math.random() * 20 + 15) + "s";
+for(let i=0;i<90;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  const size=Math.random()*2+1;
+  s.style.width=size+"px"; s.style.height=size+"px";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=(Math.random()*20+15)+"s";
   stars.appendChild(s);
 }
 
 /* TYPEWRITER */
-function typeText(el, text, speed, cb) {
-  let i = 0;
-  el.style.opacity = 1;
-  function go() {
-    if (i < text.length) {
-      el.innerHTML += text[i];
-      i++;
-      setTimeout(go, speed);
-    } else if (cb) cb();
-  }
+function typeText(el,text,speed,cb){
+  let i=0; el.style.opacity=1;
+  function go(){ if(i<text.length){ el.innerHTML+=text[i]; i++; setTimeout(go,speed); } else if(cb) cb();}
   go();
 }
 
-const title = document.getElementById("title");
-const message = document.getElementById("message");
-const heart = document.getElementById("heart");
-const reveal = document.getElementById("reveal");
-const buttons = document.getElementById("buttons");
-const secret = document.getElementById("secret");
-const music = document.getElementById("music");
+const title=document.getElementById("title");
+const message=document.getElementById("message");
+const heart=document.getElementById("heart");
+const reveal=document.getElementById("reveal");
+const buttons=document.getElementById("buttons");
+const yesBtn=document.getElementById("yes");
+const noBtn=document.getElementById("no");
+const music=document.getElementById("music");
 
-let started = false;
+let started=false;
 
-document.body.addEventListener("touchstart", () => {
-  if (started) return;
-  started = true;
+document.body.addEventListener("touchstart",()=>{
+  if(started) return;
+  started=true;
 
-  music.volume = 0.6;
+  music.volume=0.6;
   music.play();
 
-  typeText(title, "Harls…", 90, () => {
-    setTimeout(() => {
-      typeText(message,
-        "I wanted this to feel slow.\n" +
-        "Like the world stepping back for a moment.\n\n" +
-        "Because you’re not someone you rush.",
-        40, () => {
-          heart.style.opacity = 1;
-          setTimeout(() => {
-            reveal.style.opacity = 1;
-            typeText(reveal, "Will you be my Valentine? 🖤", 70, () => {
-              buttons.style.display = "block";
-            });
-          }, 1000);
-        });
-    }, 600);
+  typeText(title,"Harls…",90,()=>{
+    setTimeout(()=>{
+      typeText(message,"This Valentine’s Day…\nI couldn’t think of a better question.\nSomeone like you deserves one answer only.",40,()=>{
+        heart.style.opacity=1;
+        setTimeout(()=>{
+          reveal.style.opacity=1;
+          typeText(reveal,"Will you be my Valentine? 🖤",70,()=>{
+            buttons.style.display="flex";
+
+            // slowly fade and drift the NO button
+            let opacity=1, offset=0;
+            noBtn.style.pointerEvents="none"; // never clickable
+            const interval=setInterval(()=>{
+              if(opacity<=0){ clearInterval(interval); noBtn.style.display="none"; }
+              noBtn.style.opacity=opacity;
+              noBtn.style.transform=`translateY(${offset}px)`;
+              opacity-=0.01;
+              offset+=0.3;
+            },50);
+          });
+        },1000);
+      });
+    },600);
   });
 
-  document.querySelector(".tap").style.display = "none";
-}, { once: true });
+  document.querySelector(".tap").style.display="none";
+},{once:true});
 
-heart.addEventListener("click", () => {
-  secret.style.opacity = 1;
+/* YES button click */
+yesBtn.addEventListener("click",()=>{
+  alert("I knew you’d say yes 🖤 Happy Valentine’s Day, Harls!");
 });
-
-document.getElementById("yes").onclick = () => {
-  secret.style.opacity = 1;
-};
-
-document.getElementById("no").onclick = () => {
-  buttons.style.opacity = 0;
-};
 </script>
 
 </body>
